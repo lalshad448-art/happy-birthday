@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Tribute for Ridima Chaudhary</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&family=Dancing+Script:wght@700&display=swap');
+
+        :root {
+            --pink: #ffb7c5;
+            --gold: #ffd700;
+            --deep-rose: #e91e63;
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            width: 100%; height: 100%;
+            overflow: hidden;
+            background: radial-gradient(circle at bottom, #1a0f1f, #000000);
+            font-family: 'Poppins', sans-serif;
+            color: white;
+        }
+
+        /* Starlit Garden & Fairy Lights */
+        .garden-bg {
+            position: fixed;
+            width: 100%; height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/stardust.png');
+            z-index: -1;
+        }
+
+        .fairy-lights {
+            position: fixed;
+            top: 0; width: 100%; height: 50px;
+            display: flex; justify-content: space-around;
+            z-index: 10;
+        }
+
+        .light {
+            width: 10px; height: 10px;
+            background: var(--gold);
+            border-radius: 50%;
+            box-shadow: 0 0 15px var(--gold);
+            animation: twinkle 1.5s infinite alternate;
+        }
+
+        @keyframes twinkle { from { opacity: 0.3; } to { opacity: 1; } }
+
+        /* Falling Hearts & Roses */
+        .falling {
+            position: fixed; top: -50px;
+            pointer-events: none; z-index: 5;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        /* Slideshow Container */
+        .container {
+            position: relative;
+            height: 100vh;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            text-align: center;
+            z-index: 20;
+        }
+
+        .poster {
+            display: none;
+            max-width: 800px;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border: 2px solid var(--gold);
+            border-radius: 30px;
+            box-shadow: 0 0 40px rgba(255, 183, 197, 0.3);
+            animation: zoomIn 0.8s ease;
+        }
+
+        .active-poster { display: block; }
+
+        @keyframes zoomIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        h1, .calligraphy {
+            font-family: 'Great Vibes', cursive;
+            color: var(--gold);
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        .message {
+            font-size: 1.3rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            color: #fff;
+        }
+
+        /* Cake & Decorations */
+        .cake-box { font-size: 80px; margin: 20px 0; }
+        
+        .collage {
+            display: flex; gap: 10px; justify-content: center; margin: 20px 0;
+        }
+        .photo-frame {
+            width: 100px; height: 100px;
+            border: 3px solid white;
+            background: #444;
+            overflow: hidden;
+            transform: rotate(calc(var(--r) * 1deg));
+        }
+
+        /* Buttons */
+        .btn {
+            background: var(--deep-rose);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(233, 30, 99, 0.4);
+            margin: 10px;
+        }
+
+        .btn:hover { transform: scale(1.1); background: #ff4081; }
+
+        .btn-gold { background: var(--gold); color: black; font-weight: bold; }
+
+        /* Fireworks Canvas */
+        #fw-canvas {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 2;
+        }
+
+        /* Hidden Question */
+        #final-question h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: var(--pink);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="garden-bg"></div>
+    <div class="fairy-lights" id="lights"></div>
+    <canvas id="fw-canvas"></canvas>
+
+    <div class="container">
+        
+        <!-- Poster 1 -->
+        <div class="poster active-poster" id="p1">
+            <div class="cake-box">❤️🥹🫶</div>
+            <h1>Happy Birthday, Ridima!</h1>
+            <p class="message">Happy birthday to the most incredible woman who lights up my world! You are my best friend, my rock, and the love of my life, and I am so grateful for every moment with you.</p>
+            <button class="btn" onclick="nextPoster(1)">Next Memory ✨</button>
+        </div>
+
+        <!-- Poster 2 -->
+        <div class="poster" id="p2">
+            <h1>My Sunshine</h1>
+            <p class="message">Happy Birthday to my beautiful girlfriend! You are my sunshine, and your presence in my life is a gift I will always treasure. Thank you for making every day brighter just by being you. I adore you, and I hope your day is as wonderful and amazing as you are!</p>
+            <div class="collage">
+                <div class="photo-frame" style="--r: -10">I🫶💕</div>
+                 <div class="photo-frame" style="--r: 5">LOVE🤗❤️</div>
+                <div class="photo-frame" style="--r: -5">YOU🫶🥹</div>
+            </div>
+            <button class="btn" onclick="nextPoster(2)">Keep Going ❤️</button>
+        </div>
+
+        <!-- Poster 3 -->
+        <div class="poster" id="p3">
+            <h1>Our Journey</h1>
+            <p class="message">My love for you grows stronger with each passing year, and I am so thankful for your love and care. May all your dreams come true, my love!</p>
+            <div class="calligraphy" style="font-size: 3rem;">"You are my strength"</div>
+            <button class="btn" onclick="nextPoster(3)">One More... 🌹</button>
+        </div>
+
+        <!-- Poster 4 -->
+        <div class="poster" id="p4">
+            <h1>To the Girl who Stole my Heart</h1>
+            <p class="message">You make every day incredible, and my love for you is as immense as the universe. Thank you for being the most wonderful part of my life!</p>
+            <div class="cake-box">🎂</div>
+            <div class="calligraphy">Ridima Chaudhary</div>
+            <button class="btn" onclick="nextPoster(4)">The Heartfelt Truth ✨</button>
+        </div>
+
+        <!-- Poster 5 -->
+        <div class="poster" id="p5">
+            <h1>My Promise</h1>
+            <p class="message">“Ridima, you will never be alone. I will always support you, like a shadow that never leaves. You are my happiness, my strength, and my forever love.”</p>
+            <p class="message" style="font-style: italic;">May this year bring you as much joy, laughter, and beauty as you bring to everyone around you. I love you more than words can say.</p>
+            <button class="btn btn-gold" onclick="showFinalQuestion()">I have a question... 💍</button>
+        </div>
+
+        <!-- Final Question -->
+        <div class="poster" id="final-question">
+            <h2>Dhunmunahii...</h2>
+            <p class="message" style="font-size: 2rem;">Wanna be my children's mom?</p>
+            <div style="display: flex; justify-content: center;">
+                <button class="btn" style="background: #4CAF50;" onclick="answer('YES')">YES! ❤️</button>
+                <button class="btn" id="no-btn" onmouseover="moveNo()" onclick="answer('NO')">NO</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Create Fairy Lights
+        const lightBox = document.getElementById('lights');
+        for (let i = 0; i < 25; i++) {
+            const l = document.createElement('div');
+            l.className = 'light';
+            l.style.animationDelay = Math.random() * 2 + 's';
+            lightBox.appendChild(l);
+        }
+
+        // Falling Hearts and Roses
+        function createFalling() {
+            const items = ['❤️', '🌹', '💖', '🌸', '✨'];
+            const el = document.createElement('div');
+            el.className = 'falling';
+            el.innerHTML = items[Math.floor(Math.random() * items.length)];
+            el.style.left = Math.random() * 100 + 'vw';
+            el.style.fontSize = Math.random() * 20 + 20 + 'px';
+            el.style.duration = Math.random() * 3 + 2 + 's';
+            el.style.opacity = Math.random();
+            document.body.appendChild(el);
+            
+            el.animate([
+                { transform: 'translateY(-50px) rotate(0deg)' },
+                { transform: `translateY(110vh) rotate(${Math.random() * 360}deg)` }
+            ], {
+                duration: Math.random() * 3000 + 3000,
+                easing: 'linear'
+            });
+
+            setTimeout(() => el.remove(), 6000);
+        }
+        setInterval(createFalling, 300);
+
+        // Slideshow Logic
+        function nextPoster(current) {
+            document.getElementById('p' + current).classList.remove('active-poster');
+            document.getElementById('p' + (current + 1)).classList.add('active-poster');
+        }
+
+        function showFinalQuestion() {
+            document.getElementById('p5').classList.remove('active-poster');
+            document.getElementById('final-question').classList.add('active-poster');
+            startFireworks();
+        }
+
+        // The "No" button prank
+        function moveNo() {
+            const btn = document.getElementById('no-btn');
+            btn.style.position = 'absolute';
+            btn.style.top = Math.random() * 80 + '%';
+            btn.style.left = Math.random() * 80 + '%';
+        }
+
+        function answer(choice) {
+            if(choice === 'YES') {
+                alert("The happiest day of my life! I love you forever, Pgluu! ❤️");
+                document.body.style.background = "deeppink";
+            } else {
+                alert("Nice try! But you're stuck with me! ❤️");
+            }
+        }
+
+        // Simple Fireworks
+        const canvas = document.getElementById('fw-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        function startFireworks() {
+            let particles = [];
+            function Particle(x, y) {
+                this.x = x; this.y = y;
+                this.destX = (Math.random() - 0.5) * 200;
+                this.destY = (Math.random() - 0.5) * 200;
+                this.color = `hsl(${Math.random() * 360}, 100%, 50%)`;
+                this.life = 100;
+            }
+            
+            setInterval(() => {
+                let x = Math.random() * canvas.width;
+                let y = Math.random() * canvas.height / 2;
+                for(let i=0; i<50; i++) particles.push(new Particle(x, y));
+            }, 800);
+
+            function draw() {
+                ctx.clearRect(0,0,canvas.width, canvas.height);
+                particles.forEach((p, i) => {
+                    p.x += p.destX / 20; p.y += p.destY / 20;
+                    p.life--;
+                    ctx.fillStyle = p.color;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, 2, 0, Math.PI*2);
+                    ctx.fill();
+                    if(p.life <= 0) particles.splice(i, 1);
+                });
+                requestAnimationFrame(draw);
+            }
+            draw();
+        }
+    </script>
+</body>
+</html>
